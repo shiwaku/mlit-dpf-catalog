@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>国交DPF｜GISデータ探索</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#163539;font-family:system-ui,"Yu Gothic UI",sans-serif;font-size:15px}
+header{color:white;background:#103c41;padding:32px max(5vw,18px) 26px;border-top:5px solid #60d2b1}
+h1{font-size:clamp(24px,4vw,40px);letter-spacing:.03em;margin:10px 0}small{font-size:12px;letter-spacing:.05em}p{line-height:1.75}header p{color:#d2e7e2;margin:8px 0}header small{color:#8ce8cb}
+main{max-width:1500px;width:90%;margin:24px auto}
+form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}label{font-weight:600;font-size:13px}input,select,button{font:inherit;border:1px solid #b8ccca;background:#fff;color:inherit;border-radius:6px;padding:10px;min-height:43px;width:100%;margin-top:5px}
+button,summary,select{cursor:pointer}input:focus,select:focus,summary:focus-visible{outline:3px solid #299f8d}
+#reset{background:#e5efed;align-self:end}.bar,summary{display:flex;align-items:center;gap:16px}.bar{justify-content:space-between;margin:22px 0 14px}
+details{background:white;margin-bottom:7px;border-radius:8px;border:1px solid #d6e1df}details[open]{border-color:#2c9788}
+summary{padding:17px;list-style:none}summary:hover{background:#edf8f5}summary:after{content:"＋";color:#007660;font-size:20px}details[open] summary:after{content:"−"}
+.name{flex:1;min-width:0;overflow-wrap:anywhere}.name b{font-size:17px;display:block}.name small{color:#557273}.count{min-width:80px;text-align:right;font-variant-numeric:tabular-nums}
+.score{font-size:18px;font-weight:bold;color:#00735b;min-width:52px}em{font-style:normal;background:#eef3f2;padding:5px 9px;font-size:13px;border-radius:5px}
+dl{display:grid;grid-template-columns:155px 1fr;margin:0;padding:0 17px 20px;overflow-wrap:anywhere}
+dt,dd{border-top:1px solid #e5eceb;padding:9px 4px;margin:0}dt{color:#506768}a{color:#066d61}#msg{font-size:13px;color:#53696c}
+@media(max-width:760px){main{width:94%}form{grid-template-columns:repeat(2,minmax(0,1fr))}summary{flex-wrap:wrap;gap:8px;padding:12px}.name{flex-basis:76%}.name b{font-size:15px}.count{text-align:left}dl{grid-template-columns:100px minmax(0,1fr);font-size:13px}.bar{align-items:flex-start;flex-direction:column}}
+</style>
+<header><small>SHIWAKU　/　GIS DATA INVENTORY</small><h1>国交DPF データ探索</h1><p id="date"></p><p><span id="note">登録件数にはファイル群や調査単位も含まれます。形式評価は原典を入手できた場合の見込みです。</span></p></header>
+<main>
+<form id="filters">
+<label>キーワード<input type="search" id="q" placeholder="樋門、点群、リポジトリ名…"></label>
+<label><span id="theme">カタログ</span><select id="catalog"></select></label>
+<label>取得区分<select id="access"></select></label>
+<label>対応関係<select id="category"></select></label>
+<label>変換適性 ○<select id="format"></select></label>
+<label>確認状況<select id="sample"><option value="">すべて</option><option value="dpf">DPF標本あり</option><option value="other">別経路の標本あり</option><option value="no">DPF標本なし</option><option id="onlytop" value="top">推奨30件</option></select></label>
+<label>並べ替え<select id="sort"><option value="score">推奨点が高い順</option><option id="bycount" value="count">登録件数が多い順</option><option value="name">名称順</option><option value="id">ID順</option></select></label>
+<button type="reset" id="reset">条件をクリア</button>
+</form>
+<p id="msg">A 地物・実質属性　B 本体URL　C 位置・目録のみ　D 外部案内のみ　E 要契約等　F 未確認・取得不可<br>○ 適合　△ 加工・追加条件あり　ー 主用途には不向き。行を開くと根拠と関連リポジトリを確認できます。</p>
+<div class="bar"><strong id="total" aria-live="polite"></strong><span><span id="legend">点数は100点満点。空欄は採点対象外です。</span></span></div>
+<section id="rows"></section>
+<footer><p><a href="https://data-platform.mlit.go.jp/">国土交通データプラットフォーム</a>の目録をもとに作成した非公式の技術評価です。掲載日は保存した一覧の基準日です。</p>
+<p><a href="https://github.com/shiwaku/mlit-dpf-catalog/blob/main/docs/license-review.md">出典と利用条件</a>　<a href="https://github.com/shiwaku/mlit-dpf-catalog/issues">調査Issue</a></p></footer></main>
+<script src="catalog.js"></script><script src="app.js"></script></html>
